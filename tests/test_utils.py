@@ -98,7 +98,7 @@ def test_mask_to_coloured_slices():
 
     # Wrong
     with raises(ValueError):
-        mask_to_coloured_slices(mask, 0, "red")  # named colors not supported yet
+        mask_to_coloured_slices(mask, 0, "not-a-color")
     with raises(ValueError):
         mask_to_coloured_slices(mask, 0, [0, 255, 0, 100, 100])  # not a color
     with raises(ValueError):
@@ -111,3 +111,13 @@ def test_mask_to_coloured_slices():
         )  # note that the mask in create_overlay_data can be None
     with raises(ValueError):
         mask_to_coloured_slices(vol.astype(np.float32), 0)  # wrong dtype
+
+
+def test_named_overlay_colors():
+    mask = np.array([[[0, 1, 2]]], dtype=np.uint8)
+    named = mask_to_coloured_slices(mask, 0, "Red")
+    assert named == mask_to_coloured_slices(mask, 0, (255, 0, 0, 100))
+
+    mixed = mask_to_coloured_slices(mask, 0, ["steelblue", "#ff0000"])
+    expected = [(70, 130, 180, 100), (255, 0, 0, 100)]
+    assert mixed == mask_to_coloured_slices(mask, 0, expected)

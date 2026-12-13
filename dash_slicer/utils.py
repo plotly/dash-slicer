@@ -9,6 +9,7 @@ import base64
 import plotly
 import numpy as np
 import PIL.Image
+import PIL.ImageColor
 
 
 # The default colors to use for indicators and overlays
@@ -73,9 +74,8 @@ def shape3d_to_size2d(shape, axis):
 
 def mask_to_coloured_slices(mask, axis, color=None):
     """Turn a mask into a list of base64 encoded coloured slices.
-    Set mask to `None` to clear the mask. The color can be a hex color
-    or an rgb/rgba tuple. Alternatively, color can be a list of such
-    colors, defining a colormap.
+    Set mask to `None` to clear the mask. Use a CSS color name, a hex color,
+    or an RGB/RGBA tuple. A list of colors defines a colormap.
     """
 
     # Check the mask
@@ -106,9 +106,7 @@ def mask_to_coloured_slices(mask, axis, color=None):
             if c.startswith("#"):
                 c = plotly.colors.hex_to_rgb(c)
             else:
-                raise ValueError(
-                    "Named colors are not (yet) supported, hex colors are."
-                )
+                c = PIL.ImageColor.getrgb(c)
         c = tuple(int(x) for x in c)
         if len(c) == 3:
             c = c + (100,)

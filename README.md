@@ -132,8 +132,8 @@ up the slicer (and which must be present in the layout) are:
 
 Given a 3D mask array, create an object that can be used as
 output for `slicer.overlay_data`. Set mask to `None` to clear the mask.
-The color can be a hex color or an rgb/rgba tuple. Alternatively,
-color can be a list of such colors, defining a colormap.
+Use a CSS color name (e.g. "steelblue"), a hex color, or an RGB/RGBA
+tuple. A list of colors defines a colormap.
 
 **property `VolumeSlicer.axis`** (`int`): The axis to slice.
 
