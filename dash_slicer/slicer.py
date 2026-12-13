@@ -322,8 +322,8 @@ class VolumeSlicer:
     def create_overlay_data(self, mask, color=None):
         """Given a 3D mask array, create an object that can be used as
         output for `slicer.overlay_data`. Set mask to `None` to clear the mask.
-        The color can be a hex color or an rgb/rgba tuple. Alternatively,
-        color can be a list of such colors, defining a colormap.
+        Use a CSS color name (e.g. "steelblue"), a hex color, or an RGB/RGBA
+        tuple. A list of colors defines a colormap.
         """
         if mask is None:
             return [None for index in range(self.nslices)]  # A reset
