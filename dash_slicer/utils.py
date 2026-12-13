@@ -132,7 +132,8 @@ def mask_to_coloured_slices(mask, axis, color=None):
             # Turn into rgba
             while len(colormap) <= max_mask:
                 colormap.append(colormap[-1])
-            colormap_arr = np.array(colormap)
+            # RGBA values are already bytes. Skip contrast stretching.
+            colormap_arr = np.array(colormap, dtype=np.uint8)
             rgba = colormap_arr[im]
             overlay_slices.append(img_array_to_uri(rgba))
 

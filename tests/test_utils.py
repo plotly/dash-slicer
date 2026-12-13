@@ -121,3 +121,9 @@ def test_named_overlay_colors():
     mixed = mask_to_coloured_slices(mask, 0, ["steelblue", "#ff0000"])
     expected = [(70, 130, 180, 100), (255, 0, 0, 100)]
     assert mixed == mask_to_coloured_slices(mask, 0, expected)
+
+
+def test_overlay_preserves_rgba_values():
+    mask = np.array([[[0, 1]]], dtype=np.uint8)
+    expected = np.array([[[0, 0, 0, 0], [70, 130, 180, 100]]], dtype=np.uint8)
+    assert mask_to_coloured_slices(mask, 0, "steelblue") == [img_array_to_uri(expected)]
